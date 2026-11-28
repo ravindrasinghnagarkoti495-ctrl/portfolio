@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ravindra Singh Nagarkoti — Software Developer</title>
+  <meta name="description" content="Ravindra Singh Nagarkoti — full-stack software developer in Bangalore building with React, Django, Docker and Nginx.">
+  <meta name="theme-color" content="#10271A">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23173523'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' fill='%23F5EFE6'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  </script>
+</head>
+<body>
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" id="loader" data-theme="dark" aria-hidden="true">
+    <span class="loader__panel loader__panel--top"></span>
+    <span class="loader__panel loader__panel--bottom"></span>
+    <div class="loader__content">
+      <span class="loader__glow"></span>
+      <div class="loader__center">
+        <div class="loader__mark">
+          <svg class="loader__ring" viewBox="0 0 140 140">
+            <defs>
+              <linearGradient id="loaderGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop class="loader__stop-a" offset="0"/>
+                <stop class="loader__stop-b" offset="0.55"/>
+                <stop class="loader__stop-c" offset="1"/>
+              </linearGradient>
+            </defs>
+            <circle class="loader__ring-track" cx="70" cy="70" r="64"/>
+            <circle class="loader__ring-fill" cx="70" cy="70" r="64"/>
+          </svg>
+          <span class="loader__monogram">R<em>.</em></span>
+        </div>
+        <div class="loader__name"><span id="loaderName">Ravindra <em>Singh</em> Nagarkoti</span></div>
+        <div class="loader__roles">
+          <span class="eyebrow">Software Developer</span>
+          <span class="eyebrow">Full-stack Engineer</span>
+          <span class="eyebrow">React · Django · Docker</span>
+        </div>
+      </div>
+      <div class="loader__meta">
+        <span class="eyebrow eyebrow--micro">Portfolio<br>Bangalore, India</span>
+        <span class="loader__count"><span class="odo" id="loaderOdo">000</span><span class="loader__pct">%</span></span>
+      </div>
+      <div class="loader__bar"><span id="loaderBar"></span></div>
+    </div>
+  </div>
+
+  <!-- ============ AMBIENT LAYERS ============ -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__blobs" id="blobs">
+      <span class="blob blob--1"></span>
+      <span class="blob blob--2"></span>
+      <span class="blob blob--3"></span>
+      <span class="blob blob--4"></span>
+    </div>
+    <div class="bg__grid"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <div class="cursor" aria-hidden="true">
+    <span class="cursor__dot"></span>
+    <span class="cursor__ring"><span class="cursor__label"></span></span>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo glass" data-magnetic aria-label="Back to top">R<span>.</span></a>
+    <nav class="nav__links glass" aria-label="Primary">
+      <span class="nav__pill" aria-hidden="true"></span>
+      <a href="#about" data-section="about">About</a>
+      <a href="#experience" data-section="experience">Experience</a>
+      <a href="#skills" data-section="skills">Skills</a>
+      <a href="#projects" data-section="projects">Work</a>
+      <a href="#education" data-section="education">Education</a>
+    </nav>
+    <a href="#contact" class="btn btn--solid btn--sm nav__cta" data-magnetic><span>Let's talk</span></a>
+    <button class="nav__toggle glass" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu__links" aria-label="Mobile">
+      <a href="#about"><small>01</small>About</a>
+      <a href="#experience"><small>02</small>Experience</a>
+      <a href="#skills"><small>03</small>Skills</a>
+      <a href="#projects"><small>04</small>Work</a>
+      <a href="#education"><small>05</small>Education</a>
+      <a href="#contact"><small>06</small>Contact</a>
+    </nav>
+    <p class="menu__foot">ravindra.gehu@gmail.com</p>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="pill pill--label glass hero__eyebrow"><span class="live-dot"></span>Software Developer · Bangalore, India</p>
+          <h1 class="hero__title">
+            <span class="line" data-chars>Ravindra</span>
+            <span class="line line--indent" data-chars><em>Singh</em> Nagarkoti</span>
+          </h1>
+          <p class="hero__lead">Full-stack developer crafting calm, dependable products: React on the front, Django on the back, shipped with Docker &amp; Nginx.</p>
+          <div class="hero__actions">
+            <a href="#projects" class="btn btn--solid" data-magnetic>
+              <span>View my work</span>
+              <span class="icon-tile icon-tile--sm icon-tile--round icon-tile--on-solid"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+            </a>
+            <a href="resume.pdf" class="btn btn--glass glass" download data-magnetic>
+              <span>Download Resume</span>
+              <span class="icon-tile icon-tile--sm icon-tile--round"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="portrait" data-tilt="8">
+            <div class="portrait__orbit" aria-hidden="true">
+              <span class="portrait__sat" style="--a: 20deg"><span class="portrait__sat-pos"><span class="pill pill--float glass portrait__sat-pill">React</span></span></span>
+              <span class="portrait__sat" style="--a: 140deg"><span class="portrait__sat-pos"><span class="pill pill--float glass portrait__sat-pill">Django</span></span></span>
+              <span class="portrait__sat" style="--a: 260deg"><span class="portrait__sat-pos"><span class="pill pill--float glass portrait__sat-pill">Python</span></span></span>
+            </div>
+            <div class="portrait__ring" aria-hidden="true"></div>
+            <div class="portrait__frame">
+              <img src="IMG_0347.jpg" alt="Portrait of Ravindra Singh Nagarkoti" class="portrait__img" width="768" height="1262">
+              <span class="glare" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="pill pill--float glass hero__badge hero__badge--work" data-depth="30">
+            <span class="icon-tile icon-tile--sm"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
+            <span><small class="eyebrow eyebrow--micro">Currently at</small><strong>OnsiteGo</strong></span>
+          </div>
+          <div class="pill pill--float glass hero__badge hero__badge--status" data-depth="-24">
+            <span class="live-dot"></span>
+            <span>Open to opportunities</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="hero__scroll" aria-label="Scroll to about">
+        <span class="eyebrow eyebrow--micro">Scroll</span>
+        <span class="hero__scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <section class="marquee" aria-label="Technologies I work with">
+      <div class="marquee__skew">
+        <div class="marquee__row" data-marquee="left">
+          <div class="marquee__group">
+            <span class="marquee__item">Python</span><span class="marquee__item">React</span><span class="marquee__item">Django</span><span class="marquee__item">Node.js</span><span class="marquee__item">PostgreSQL</span><span class="marquee__item">Docker</span><span class="marquee__item">Nginx</span><span class="marquee__item">Tailwind CSS</span>
+          </div>
+          <div class="marquee__group" aria-hidden="true">
+            <span class="marquee__item">Python</span><span class="marquee__item">React</span><span class="marquee__item">Django</span><span class="marquee__item">Node.js</span><span class="marquee__item">PostgreSQL</span><span class="marquee__item">Docker</span><span class="marquee__item">Nginx</span><span class="marquee__item">Tailwind CSS</span>
+          </div>
+        </div>
+        <div class="marquee__row marquee__row--outline" data-marquee="right">
+          <div class="marquee__group">
+            <span class="marquee__item">REST APIs</span><span class="marquee__item">JavaScript</span><span class="marquee__item">Java</span><span class="marquee__item">MySQL</span><span class="marquee__item">CodeIgniter</span><span class="marquee__item">PHP</span><span class="marquee__item">Git</span><span class="marquee__item">CI/CD</span>
+          </div>
+          <div class="marquee__group" aria-hidden="true">
+            <span class="marquee__item">REST APIs</span><span class="marquee__item">JavaScript</span><span class="marquee__item">Java</span><span class="marquee__item">MySQL</span><span class="marquee__item">CodeIgniter</span><span class="marquee__item">PHP</span><span class="marquee__item">Git</span><span class="marquee__item">CI/CD</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="section-head" data-reveal><span class="section-head__index">(01)</span><span class="eyebrow">About me</span></div>
+
+        <p class="about__statement" data-scrub-words>
+          I'm a full-stack developer who loves solving <em>real-world problems</em> with modern technology: building interfaces in React, services in Django &amp; Node.js, and shipping them with Docker and Nginx. Having taught Computer Science, I explain my work as <em>clearly</em> as I build it.
+        </p>
+
+        <div class="stats">
+          <div class="card stat-card glass" data-tilt="6" data-reveal-group>
+            <span class="stat-card__num"><span data-count="4">4</span></span>
+            <span class="stat-card__label">Professional roles</span>
+            <span class="glare" aria-hidden="true"></span>
+          </div>
+          <div class="card stat-card glass" data-tilt="6" data-reveal-group>
+            <span class="stat-card__num"><span data-count="18" data-suffix="+">18+</span></span>
+            <span class="stat-card__label">Technologies in my stack</span>
+            <span class="glare" aria-hidden="true"></span>
+          </div>
+          <div class="card stat-card glass" data-tilt="6" data-reveal-group>
+            <span class="stat-card__num"><span data-count="3">3</span></span>
+            <span class="stat-card__label">Featured projects</span>
+            <span class="glare" aria-hidden="true"></span>
+          </div>
+          <div class="card stat-card glass" data-tilt="6" data-reveal-group>
+            <span class="stat-card__num"><span data-count="8.64" data-decimals="2">8.64</span></span>
+            <span class="stat-card__label">BCA CGPA</span>
+            <span class="glare" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section exp" id="experience">
+      <div class="container exp__grid">
+        <aside class="exp__aside">
+          <div class="section-head" data-reveal><span class="section-head__index">(02)</span><span class="eyebrow">Experience</span></div>
+          <h2 class="h2" data-split>Where I've <em>worked</em> &amp; grown</h2>
+          <p class="exp__intro" data-reveal>From teaching Python in a classroom to shipping production services: a path built on strong fundamentals and steady curiosity.</p>
+          <a href="resume.pdf" class="text-link" download data-reveal>Full Resume <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        </aside>
+
+        <div class="timeline">
+          <span class="timeline__line"><span class="timeline__progress"></span></span>
+
+          <article class="timeline__item">
+            <span class="timeline__dot"></span>
+            <div class="card card--lift timeline-card glass">
+              <div class="timeline-card__top">
+                <span class="eyebrow">Oct 2025 — Present</span>
+                <span class="pill pill--status"><span class="live-dot"></span>Current</span>
+              </div>
+              <h3 class="timeline-card__role">Software Developer</h3>
+              <p class="timeline-card__org">OnsiteGo · Bangalore</p>
+              <ul class="timeline-card__list">
+                <li>Developing and maintaining frontend components in React to enhance user experience.</li>
+                <li>Building and deploying backend services with Django, Docker and Nginx for scalable, efficient applications.</li>
+                <li>Integrating REST APIs with frontend dashboards and keeping CI/CD pipelines smooth.</li>
+              </ul>
+              <div class="pill-list"><span class="pill">React</span><span class="pill">Django</span><span class="pill">Docker</span><span class="pill">Nginx</span><span class="pill">CI/CD</span></div>
+            </div>
+          </article>
+
+          <article class="timeline__item">
+            <span class="timeline__dot"></span>
+            <div class="card card--lift timeline-card glass">
+              <div class="timeline-card__top"><span class="eyebrow">Aug 2025 — Nov 2025</span></div>
+              <h3 class="timeline-card__role">Software Engineer Trainee</h3>
+              <p class="timeline-card__org">MountBlue Technologies · Bangalore</p>
+              <ul class="timeline-card__list">
+                <li>Intensive full-stack training in Python, Django, JavaScript and React.</li>
+                <li>Built multiple internal mini-projects following industry-standard coding practices.</li>
+              </ul>
+              <div class="pill-list"><span class="pill">Python</span><span class="pill">Django</span><span class="pill">JavaScript</span><span class="pill">React</span></div>
+            </div>
+          </article>
+
+          <article class="timeline__item">
+            <span class="timeline__dot"></span>
+            <div class="card card--lift timeline-card glass">
+              <div class="timeline-card__top"><span class="eyebrow">Aug 2024 — Aug 2025</span></div>
+              <h3 class="timeline-card__role">Computer Science PGT Teacher</h3>
+              <p class="timeline-card__org">The Sunbeam Senior Secondary School</p>
+              <ul class="timeline-card__list">
+                <li>Taught Grades 11–12 Computer Science: Python, DBMS, AI and Computer Networks.</li>
+              </ul>
+              <div class="pill-list"><span class="pill">Python</span><span class="pill">DBMS</span><span class="pill">AI</span><span class="pill">Networks</span></div>
+            </div>
+          </article>
+
+          <article class="timeline__item">
+            <span class="timeline__dot"></span>
+            <div class="card card--lift timeline-card glass">
+              <div class="timeline-card__top"><span class="eyebrow">Feb 2024 — May 2024</span></div>
+              <h3 class="timeline-card__role">Full Stack Developer Intern</h3>
+              <p class="timeline-card__org">Unio Labs Pvt. Ltd. · Hyderabad</p>
+              <ul class="timeline-card__list">
+                <li>Designed and developed responsive web applications with React, HTML, CSS and JavaScript.</li>
+                <li>Built server-side APIs with Node.js, PHP and CodeIgniter on MySQL and PostgreSQL.</li>
+              </ul>
+              <div class="pill-list"><span class="pill">React</span><span class="pill">Node.js</span><span class="pill">PHP</span><span class="pill">CodeIgniter</span><span class="pill">MySQL</span><span class="pill">PostgreSQL</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section section--panel skills" id="skills" data-theme="dark">
+      <div class="panel-glow" aria-hidden="true"><span></span><span></span></div>
+      <div class="container">
+        <div class="section-head" data-reveal><span class="section-head__index">(03)</span><span class="eyebrow">Skills</span></div>
+        <div class="skills__head">
+          <h2 class="h2" data-split>The <em>toolkit</em> I build with</h2>
+          <p data-reveal>A stack chosen for reliability: Python and Java at the core, fast interfaces in React, and services that deploy cleanly.</p>
+        </div>
+
+        <div class="skills__grid" id="skillsGrid">
+          <article class="card card--lift skill-card glass" data-reveal-group>
+            <div class="skill-card__top">
+              <span class="icon-tile icon-tile--lg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span>
+              <span class="skill-card__count" aria-hidden="true">03</span>
+            </div>
+            <h3 class="skill-card__title">Languages</h3>
+            <div class="pill-list"><span class="pill">Python</span><span class="pill">Java</span><span class="pill">JavaScript</span></div>
+          </article>
+          <article class="card card--lift skill-card glass" data-reveal-group>
+            <div class="skill-card__top">
+              <span class="icon-tile icon-tile--lg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg></span>
+              <span class="skill-card__count" aria-hidden="true">04</span>
+            </div>
+            <h3 class="skill-card__title">Frontend</h3>
+            <div class="pill-list"><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">React</span><span class="pill">Tailwind CSS</span></div>
+          </article>
+          <article class="card card--lift skill-card glass" data-reveal-group>
+            <div class="skill-card__top">
+              <span class="icon-tile icon-tile--lg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span>
+              <span class="skill-card__count" aria-hidden="true">05</span>
+            </div>
+            <h3 class="skill-card__title">Backend</h3>
+            <div class="pill-list"><span class="pill">Django</span><span class="pill">Django REST Framework</span><span class="pill">Node.js</span><span class="pill">PHP</span><span class="pill">CodeIgniter</span></div>
+          </article>
+          <article class="card card--lift skill-card glass" data-reveal-group>
+            <div class="skill-card__top">
+              <span class="icon-tile icon-tile--lg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+              <span class="skill-card__count" aria-hidden="true">02</span>
+            </div>
+            <h3 class="skill-card__title">Databases</h3>
+            <div class="pill-list"><span class="pill">PostgreSQL</span><span class="pill">MySQL</span></div>
+          </article>
+          <article class="card card--lift skill-card glass" data-reveal-group>
+            <div class="skill-card__top">
+              <span class="icon-tile icon-tile--lg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l3 2-3 2M13 15h4"/></svg></span>
+              <span class="skill-card__count" aria-hidden="true">06</span>
+            </div>
+            <h3 class="skill-card__title">Tools</h3>
+            <div class="pill-list"><span class="pill">Postman</span><span class="pill">Docker</span><span class="pill">Nginx</span><span class="pill">Git</span><span class="pill">CLI</span><span class="pill">VS Code</span></div>
+          </article>
+          <article class="card card--lift skill-card glass" data-reveal-group>
+            <div class="skill-card__top">
+              <span class="icon-tile icon-tile--lg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg></span>
+              <span class="skill-card__count" aria-hidden="true">06</span>
+            </div>
+            <h3 class="skill-card__title">Concepts</h3>
+            <div class="pill-list"><span class="pill">REST APIs</span><span class="pill">OOPs</span><span class="pill">Data Structures</span><span class="pill">DBMS</span><span class="pill">Computer Networks</span><span class="pill">AI Basics</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="projects" id="projects">
+      <div class="projects__pin">
+        <div class="projects__track" id="projectsTrack">
+
+          <div class="projects__intro">
+            <div class="section-head" data-reveal><span class="section-head__index">(04)</span><span class="eyebrow">Selected work</span></div>
+            <h2 class="h2" data-split>Things I've <em>built</em></h2>
+            <p data-reveal>From computer vision to everyday productivity: a few projects I've designed and shipped end to end.</p>
+            <span class="eyebrow projects__hint" data-reveal>Keep scrolling <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+
+          <article class="card project-card glass" data-cursor="Open" data-tilt="5">
+            <div class="project-card__visual hand-cam" data-theme="dark">
+              <div class="hand-cam__hud"><span><i class="hand-cam__rec"></i>CAM 01 · LIVE</span><span>21 landmarks</span></div>
+              <svg class="hand-cam__svg" id="handSvg" viewBox="0 0 200 220" aria-hidden="true">
+                <rect class="hand-cam__box" x="14" y="20" width="160" height="192" rx="10"/>
+              </svg>
+              <span class="hand-cam__label">open_palm <b>0.98</b></span>
+              <span class="hand-cam__scan"></span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta"><span class="project-card__num">01</span><span class="eyebrow">AI · Computer Vision</span></div>
+              <h3 class="project-card__title">Hand Gesture Recognition</h3>
+              <p class="project-card__text">An AI-based system that recognises hand gestures in real time, tracking hand landmarks with Mediapipe on a live OpenCV video feed.</p>
+              <div class="pill-list"><span class="pill">Python</span><span class="pill">OpenCV</span><span class="pill">Mediapipe</span></div>
+              <a href="https://github.com/Ravindra0012" target="_blank" rel="noopener" class="btn btn--solid btn--sm project-card__link" data-magnetic>View on GitHub <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            </div>
+            <span class="glare" aria-hidden="true"></span>
+          </article>
+
+          <article class="card project-card glass" data-cursor="Open" data-tilt="5">
+            <div class="project-card__visual task-app">
+              <div class="task-app__window">
+                <div class="task-app__head"><strong class="task-app__title">Today</strong><span class="task-app__count" id="taskProgressLabel">3 / 4</span></div>
+                <div class="task-app__bar"><span class="task-app__fill" id="taskProgress"></span></div>
+                <ul class="task-app__list">
+                  <li class="task is-done"><span class="task__box"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Review API endpoints</li>
+                  <li class="task is-done"><span class="task__box"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Fix dashboard layout</li>
+                  <li class="task is-done"><span class="task__box"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Write unit tests</li>
+                  <li class="task"><span class="task__box"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Deploy to staging</li>
+                </ul>
+              </div>
+              <span class="task-app__fab">+ New task</span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta"><span class="project-card__num">02</span><span class="eyebrow">Web App</span></div>
+              <h3 class="project-card__title">Task Manager App</h3>
+              <p class="project-card__text">A focused task-management web app built with React for organising and tracking daily tasks efficiently.</p>
+              <div class="pill-list"><span class="pill">React</span><span class="pill">JavaScript</span><span class="pill">CSS</span></div>
+              <a href="https://github.com/Ravindra0012" target="_blank" rel="noopener" class="btn btn--solid btn--sm project-card__link" data-magnetic>View on GitHub <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            </div>
+            <span class="glare" aria-hidden="true"></span>
+          </article>
+
+          <article class="card project-card glass" data-cursor="Open" data-tilt="5">
+            <div class="project-card__visual browser-mock" data-theme="dark">
+              <div class="browser-mock__window">
+                <div class="browser-mock__bar"><i class="browser-mock__dot"></i><i class="browser-mock__dot"></i><i class="browser-mock__dot"></i><span class="browser-mock__url">portfolio · netlify</span></div>
+                <div class="browser-mock__body">
+                  <div class="browser-mock__hero">
+                    <span class="browser-mock__avatar"></span>
+                    <span class="browser-mock__lines"><i></i><i></i><i></i></span>
+                  </div>
+                  <div class="browser-mock__cards"><span></span><span></span><span></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta"><span class="project-card__num">03</span><span class="eyebrow">Web · Personal</span></div>
+              <h3 class="project-card__title">Portfolio Website</h3>
+              <p class="project-card__text">A personal portfolio built with React and Tailwind CSS and deployed on Netlify, showcasing projects and experience.</p>
+              <div class="pill-list"><span class="pill">React</span><span class="pill">Tailwind CSS</span><span class="pill">Netlify</span></div>
+              <a href="https://github.com/Ravindra0012" target="_blank" rel="noopener" class="btn btn--solid btn--sm project-card__link" data-magnetic>View on GitHub <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            </div>
+            <span class="glare" aria-hidden="true"></span>
+          </article>
+
+        </div>
+        <div class="projects__progress" aria-hidden="true"><span id="projectsBar"></span></div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section class="section edu" id="education">
+      <div class="container">
+        <div class="section-head" data-reveal><span class="section-head__index">(05)</span><span class="eyebrow">Education</span></div>
+        <h2 class="h2" data-split>Foundations in <em>computing</em></h2>
+
+        <div class="edu__grid">
+          <article class="card edu-card glass" data-tilt="5" data-reveal-group>
+            <div>
+              <span class="pill pill--solid">2024</span>
+              <h3 class="edu-card__degree">Master of Computer Applications</h3>
+              <p class="edu-card__school">Graphic Era Hill University</p>
+              <p class="edu-card__place">Dehradun, India</p>
+            </div>
+            <div class="ring" data-ring="8.1">
+              <svg viewBox="0 0 128 128" aria-hidden="true"><circle class="ring__track" cx="64" cy="64" r="56"/><circle class="ring__fill" cx="64" cy="64" r="56"/></svg>
+              <span class="ring__value"><b>8.1</b><small class="eyebrow eyebrow--micro">CGPA</small></span>
+            </div>
+            <span class="glare" aria-hidden="true"></span>
+          </article>
+          <article class="card edu-card glass" data-tilt="5" data-reveal-group>
+            <div>
+              <span class="pill pill--solid">2022</span>
+              <h3 class="edu-card__degree">Bachelor of Computer Applications</h3>
+              <p class="edu-card__school">Graphic Era Hill University</p>
+              <p class="edu-card__place">Bhimtal, India</p>
+            </div>
+            <div class="ring" data-ring="8.64">
+              <svg viewBox="0 0 128 128" aria-hidden="true"><circle class="ring__track" cx="64" cy="64" r="56"/><circle class="ring__fill" cx="64" cy="64" r="56"/></svg>
+              <span class="ring__value"><b>8.64</b><small class="eyebrow eyebrow--micro">CGPA</small></span>
+            </div>
+            <span class="glare" aria-hidden="true"></span>
+          </article>
+        </div>
+
+        <div class="beyond">
+          <h3 class="beyond__title" data-reveal>Beyond the <em>code</em></h3>
+          <div class="beyond__grid">
+            <div class="card beyond-card glass" data-reveal-group>
+              <span class="icon-tile icon-tile--lg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></span>
+              <div><h4 class="beyond-card__title">Hackathons &amp; challenges</h4><p class="beyond-card__text">Participated in coding challenges and hackathons focused on AI and web development.</p></div>
+            </div>
+            <div class="card beyond-card glass" data-reveal-group>
+              <span class="icon-tile icon-tile--lg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
+              <div><h4 class="beyond-card__title">Mentoring</h4><p class="beyond-card__text">Guided students in learning Python, DBMS and problem-solving.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section--panel contact" id="contact" data-theme="dark">
+      <div class="panel-glow" aria-hidden="true"><span></span><span></span></div>
+      <div class="container">
+        <div class="section-head" data-reveal><span class="section-head__index">(06)</span><span class="eyebrow">Contact</span></div>
+        <h2 class="contact__title" data-split>Let's build something <em>worth using.</em></h2>
+        <p class="contact__lead" data-reveal>I'm open to full-time software development roles and interesting collaborations. My inbox is always open.</p>
+
+        <a href="mailto:ravindra.gehu@gmail.com" class="contact__email" data-reveal>
+          <span>ravindra.gehu@gmail.com</span>
+          <span class="icon-tile icon-tile--round icon-tile--solid"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+        </a>
+
+        <div class="contact__grid">
+          <a class="card card--lift contact-card glass" href="tel:+919137405822" data-reveal-group>
+            <span class="eyebrow">Phone</span>
+            <span class="contact-card__value">+91 91374 05822</span>
+            <svg class="arrow-icon contact-card__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+          <a class="card card--lift contact-card glass" href="https://linkedin.com/in/ravndra-singh-nagarkoti-302674198" target="_blank" rel="noopener" data-reveal-group>
+            <span class="eyebrow">LinkedIn</span>
+            <span class="contact-card__value">Ravindra Singh Nagarkoti</span>
+            <svg class="arrow-icon contact-card__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+          <a class="card card--lift contact-card glass" href="https://github.com/Ravindra0012" target="_blank" rel="noopener" data-reveal-group>
+            <span class="eyebrow">GitHub</span>
+            <span class="contact-card__value">@Ravindra0012</span>
+            <svg class="arrow-icon contact-card__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+          <div class="card contact-card glass" data-reveal-group>
+            <span class="eyebrow">Based in</span>
+            <span class="contact-card__value">Bangalore, India</span>
+            <span class="contact-card__clock"><span class="live-dot"></span><span id="clock">--:--</span> IST</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact__giant" aria-hidden="true">Nagarkoti</div>
+
+      <footer class="footer container">
+        <span>© <span id="year">2026</span> Ravindra Singh Nagarkoti</span>
+        <span>Designed &amp; built with care</span>
+        <a href="#top" class="footer__top" data-magnetic>Back to top ↑</a>
+      </footer>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

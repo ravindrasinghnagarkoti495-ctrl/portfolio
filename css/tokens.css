@@ -1,0 +1,223 @@
+/* =========================================================
+   Design tokens — Oat Milk × Forest
+   Layers: primitives → semantic → theme.
+   Components read semantic tokens only; themes swap semantic values.
+   ========================================================= */
+
+:root {
+  /* ---------- Color primitives ---------- */
+  --oat-50: #FBF8F3;
+  --oat-100: #F5EFE6;
+  --oat-200: #EDE4D6;
+  --oat-300: #E0D3BF;
+  --oat-400: #CDBB9F;
+  --oat-500: #B39E7E;
+
+  --forest-950: #0A1B12;
+  --forest-900: #10271A;
+  --forest-800: #173523;
+  --forest-700: #1F4630;
+  --forest-600: #2A5B3F;
+  --forest-500: #3B7453;
+  --forest-400: #6F9478;
+
+  --sage-400: #7F9E86;
+  --sage-300: #A9C0AC;
+  --sage-200: #CBDACB;
+
+  --ink: #142019;
+  --ink-soft: #46564C;   /* 6.81:1 on oat-100 */
+  --ink-mute: #5F6B63;   /* 4.87:1 on oat-100 — passes WCAG AA */
+
+  --signal-live: #4FA06E;
+  --signal-rec: #E06C5A;
+  --signal-detect: #8FD3A3;
+  --signal-close: #E0A89B;
+
+  /* RGB channels for alpha colors: rgb(var(--oat-rgb) / 0.6) */
+  --oat-rgb: 245 239 230;
+  --oat-50-rgb: 251 248 243;
+  --white-rgb: 255 255 255;
+  --black-rgb: 0 0 0;
+  --forest-rgb: 23 53 35;          /* forest-800 */
+  --forest-900-rgb: 16 39 26;
+  --forest-700-rgb: 31 70 48;
+  --forest-500-rgb: 59 116 83;
+  --sage-rgb: 169 192 172;         /* sage-300 */
+  --sage-200-rgb: 203 218 203;
+  --live-rgb: 79 160 110;
+  --detect-rgb: 143 211 163;
+
+  /* ---------- Typography ---------- */
+  --font-serif: "Instrument Serif", "Times New Roman", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+
+  --fs-micro: 0.68rem;    /* HUD, tiny labels */
+  --fs-label: 0.74rem;    /* eyebrows */
+  --fs-xs: 0.8rem;        /* pills */
+  --fs-sm: 0.88rem;       /* secondary UI */
+  --fs-md: 0.96rem;       /* card body */
+  --fs-base: 1rem;
+  --fs-lg: 1.08rem;       /* lead copy */
+  --fs-h4: 1.6rem;
+  --fs-h3: clamp(1.7rem, 2.6vw, 2.3rem);
+  --fs-h2: clamp(2.6rem, 6vw, 5.2rem);
+  --fs-number: clamp(3rem, 5vw, 4.4rem);
+  --fs-statement: clamp(1.9rem, 3.7vw, 3.4rem);
+  --fs-display: clamp(3.2rem, 7.4vw, 7rem);
+  --fs-display-xl: clamp(3rem, 8.4vw, 8.4rem);
+  --fs-marquee: clamp(2.2rem, 4.6vw, 4rem);
+  --fs-giant: clamp(5rem, 22vw, 22rem);
+  --fs-menu: clamp(2.6rem, 11vw, 4rem);
+  --fs-email: clamp(1.8rem, 4.4vw, 3.8rem);
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --lh-tight: 0.94;
+  --lh-heading: 1.05;
+  --lh-snug: 1.16;
+  --lh-body: 1.6;
+
+  --ls-tight: -0.025em;
+  --ls-snug: -0.012em;
+  --ls-wide: 0.08em;
+  --ls-wider: 0.14em;
+  --ls-widest: 0.2em;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-section: clamp(100px, 15vh, 170px);
+  --gutter: clamp(20px, 4vw, 48px);
+  --container: 1280px;
+
+  /* ---------- Radius ---------- */
+  --radius-hair: 2px;
+  --radius-xs: 6px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-xl: 38px;
+  --radius-panel: clamp(28px, 4vw, 56px);
+  --radius-pill: 999px;
+  --radius-round: 50%;
+
+  /* ---------- Elevation ---------- */
+  --shadow-float: 0 14px 30px -12px rgb(var(--forest-900-rgb) / 0.7);
+  --shadow-raised: 0 30px 60px -30px rgb(var(--forest-900-rgb) / 0.5);
+  --shadow-deep: 0 40px 80px -30px rgb(var(--black-rgb) / 0.7);
+  --ring-active: 0 0 0 6px rgb(var(--forest-500-rgb) / 0.16);
+
+  /* ---------- Blur ---------- */
+  --blur-sm: 12px;
+  --blur-md: 22px;
+  --blur-lg: 30px;
+  --blur-ambient: 90px;
+
+  /* ---------- Motion ----------
+     One source of truth: CSS transitions use these directly,
+     js/main.js reads the same custom properties for GSAP. */
+  --dur-instant: 0.12s;
+  --dur-follow: 0.15s;    /* cursor ring trailing the pointer */
+  --dur-fast: 0.3s;
+  --dur-base: 0.6s;
+  --dur-slow: 1.2s;
+  --dur-slower: 1.8s;
+  --dur-pulse: 2s;        /* pings, scroll cue */
+  --dur-ambient: 3s;      /* floating badges, scan line */
+  --dur-loop: 6s;         /* waving hand, grain */
+  --dur-spin: 16s;        /* rotating seal */
+  --dur-drift: 26s;       /* background blobs */
+  --dur-marquee: 38s;
+  --stagger-step: 0.05s;  /* list choreography */
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --gsap-ease-out: expo.out;
+  --gsap-ease-in: expo.in;
+  --gsap-ease-in-out: expo.inOut;
+  --gsap-ease-soft: power3.out;
+  --gsap-ease-wave: sine.inOut;
+  --gsap-ease-pop: back.out(1.7);
+  --gsap-ease-spring: elastic.out(1, 0.4);
+
+  /* =========================================================
+     Semantic tokens — light theme (default)
+     ========================================================= */
+  --color-bg: var(--oat-100);
+  --color-heading: var(--forest-900);
+  --color-text: var(--ink);
+  --color-text-soft: var(--ink-soft);
+  --color-text-mute: var(--ink-mute);
+  --color-accent: var(--forest-500);
+  --color-accent-strong: var(--forest-600);
+  --color-line: rgb(var(--forest-rgb) / 0.12);
+  --color-line-strong: rgb(var(--forest-rgb) / 0.25);
+
+  --glass-bg: rgb(var(--oat-50-rgb) / 0.42);
+  --glass-border: rgb(var(--white-rgb) / 0.7);
+  --glass-shadow: 0 18px 50px -18px rgb(var(--forest-900-rgb) / 0.22), inset 0 1px 0 rgb(var(--white-rgb) / 0.85);
+
+  --pill-bg: rgb(var(--forest-700-rgb) / 0.07);
+  --pill-border: rgb(var(--forest-700-rgb) / 0.1);
+  --pill-text: var(--forest-700);
+  --pill-hover-bg: var(--forest-800);
+  --pill-hover-text: var(--oat-100);
+
+  --tile-bg: var(--forest-800);
+  --tile-fg: var(--oat-100);
+  --tile-border: transparent;
+
+  --solid-bg: var(--forest-800);
+  --solid-fg: var(--oat-100);
+  --solid-hover: var(--forest-600);
+}
+
+/* =========================================================
+   Dark theme — applied with data-theme="dark" on any element
+   ========================================================= */
+[data-theme="dark"] {
+  --color-heading: var(--oat-100);
+  --color-text: var(--oat-100);
+  --color-text-soft: rgb(var(--oat-rgb) / 0.72);   /* 7.4:1 on forest-900 */
+  --color-text-mute: rgb(var(--oat-rgb) / 0.6);    /* 5.8:1 on forest-900 */
+  --color-accent: var(--sage-300);
+  --color-accent-strong: var(--sage-300);
+  --color-line: rgb(var(--oat-rgb) / 0.12);
+  --color-line-strong: rgb(var(--oat-rgb) / 0.25);
+
+  --glass-bg: rgb(var(--oat-rgb) / 0.055);
+  --glass-border: rgb(var(--oat-rgb) / 0.13);
+  --glass-shadow: 0 24px 60px -24px rgb(var(--black-rgb) / 0.55), inset 0 1px 0 rgb(var(--oat-rgb) / 0.1);
+
+  --pill-bg: rgb(var(--oat-rgb) / 0.06);
+  --pill-border: rgb(var(--oat-rgb) / 0.12);
+  --pill-text: rgb(var(--oat-rgb) / 0.88);
+  --pill-hover-bg: var(--oat-100);
+  --pill-hover-text: var(--forest-900);
+
+  --tile-bg: rgb(var(--sage-rgb) / 0.14);
+  --tile-fg: var(--sage-200);
+  --tile-border: rgb(var(--sage-rgb) / 0.2);
+
+  --solid-bg: var(--oat-100);
+  --solid-fg: var(--forest-900);
+  --solid-hover: var(--sage-300);
+
+  color: var(--color-text);
+}
