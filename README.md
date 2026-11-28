@@ -1,6 +1,8 @@
 # Ravindra Singh Nagarkoti — Portfolio
 
-Personal portfolio: a single-page, fully animated site in an oat milk × forest green palette with glassmorphism.
+Personal portfolio of **Ravindra Singh Nagarkoti**, a Software Developer at OnsiteGo (Bangalore) who builds full-stack web applications with React, Django, Docker and Nginx.
+
+The site covers my experience, skills, selected projects (including a real-time hand gesture recognition system), education and contact details, presented as a single animated page.
 
 ## Stack
 
