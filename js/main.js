@@ -231,7 +231,7 @@
     tl.from(heroChars, { yPercent: 120, rotate: 8, stagger: 0.028 }, 0)
       .from('.hero__eyebrow', { y: 24, autoAlpha: 0 }, 0.15)
       .from('.portrait', { y: 90, autoAlpha: 0, scale: 0.9, duration: DUR.slower }, 0.1)
-      .fromTo('.portrait__frame', { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(75% at 50% 50%)', duration: DUR.slower, ease: EASE.inOut }, 0.25)
+      .fromTo('.portrait__frame', { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(75% at 50% 50%)', duration: DUR.slower, ease: EASE.inOut, clearProps: 'clipPath' }, 0.25)
       .from('.portrait__img', { scale: 1.4, duration: DUR.slower }, 0.25)
       .from('.portrait__orbit', { autoAlpha: 0, duration: DUR.slow }, 0.7)
       .from('.portrait__sat-pos', { scale: 0, autoAlpha: 0, stagger: 0.12, duration: DUR.base, ease: EASE.pop }, 0.9)

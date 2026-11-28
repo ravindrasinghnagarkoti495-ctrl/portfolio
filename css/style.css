@@ -422,7 +422,13 @@ body.menu-open .menu__links a:nth-child(6) { transition-delay: calc(var(--stagge
   content: ""; position: absolute; inset: 8%; z-index: -1; border-radius: inherit;
   background: inherit; filter: blur(var(--blur-lg)); opacity: 0.55;
 }
-.portrait__frame { position: absolute; inset: 7px; overflow: hidden; background: var(--oat-300); isolation: isolate; }
+.portrait__frame {
+  position: absolute; inset: 7px; overflow: hidden; background: var(--oat-300); isolation: isolate;
+  /* Safari: keeps the rounded clip while the photo inside is animated */
+  -webkit-mask-image: -webkit-radial-gradient(white, black); mask-image: radial-gradient(white, black);
+}
+/* touch screens have no tilt, so skip 3D (it breaks rounded clipping in mobile Safari) */
+@media (hover: none) { .portrait { transform-style: flat; will-change: auto; } }
 /* Anchored to the top of the photo so the head always has room above it;
    zoom and parallax only ever push the image downward/outward from the top. */
 .portrait__img {
