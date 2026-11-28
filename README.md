@@ -16,7 +16,7 @@ The site covers my experience, skills, selected projects (including a real-time 
 index.html        page content
 css/tokens.css    design tokens: colors, type scale, spacing, radius, shadows, motion
 css/style.css     components and sections (reads tokens only)
-js/main.js        loader, scroll animations, cursor, interactions
+js/main.js        loader, scroll animations, interactions
 ```
 
 Motion durations and easings live in `css/tokens.css`; `js/main.js` reads the same values, so timing is changed in one place.
@@ -31,4 +31,12 @@ Then open http://localhost:8765.
 
 ## Deploy
 
-Static files only. Upload the folder to Cloudflare Workers/Pages (or any static host).
+Live at https://ravindra-portfolio.rsnsnip.workers.dev (Cloudflare Workers, static assets).
+
+```bash
+./scripts/deploy.sh
+```
+
+It copies the site files into `dist/` and deploys them with Wrangler inside Docker, so Node
+doesn't need to be installed. It asks for a Cloudflare API token (create one from the
+**Edit Cloudflare Workers** template).

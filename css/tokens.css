@@ -133,7 +133,6 @@
      One source of truth: CSS transitions use these directly,
      js/main.js reads the same custom properties for GSAP. */
   --dur-instant: 0.12s;
-  --dur-follow: 0.15s;    /* cursor ring trailing the pointer */
   --dur-fast: 0.3s;
   --dur-base: 0.6s;
   --dur-slow: 1.2s;

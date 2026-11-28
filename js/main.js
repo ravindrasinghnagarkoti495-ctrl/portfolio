@@ -19,7 +19,6 @@
 
   const DUR = {
     instant: seconds('--dur-instant', 0.12),
-    follow: seconds('--dur-follow', 0.15),
     fast: seconds('--dur-fast', 0.3),
     base: seconds('--dur-base', 0.6),
     slow: seconds('--dur-slow', 1.2),
@@ -504,18 +503,6 @@
 
   /* ---------- Pointer-driven effects (desktop) ---------- */
   if (finePointer) {
-    document.documentElement.classList.add('has-cursor');
-    const cursor = $('.cursor');
-    const dot = $('.cursor__dot');
-    const ring = $('.cursor__ring');
-    const label = $('.cursor__label');
-    gsap.set([dot, ring], { xPercent: -50, yPercent: -50, autoAlpha: 0 });
-    window.addEventListener('pointermove', () => gsap.to([dot, ring], { autoAlpha: 1, duration: DUR.fast }), { once: true });
-    const dx = gsap.quickSetter(dot, 'x', 'px');
-    const dy = gsap.quickSetter(dot, 'y', 'px');
-    const rx = gsap.quickTo(ring, 'x', { duration: DUR.follow, ease: EASE.soft });
-    const ry = gsap.quickTo(ring, 'y', { duration: DUR.follow, ease: EASE.soft });
-
     // Ambient parallax
     const blobs = $('#blobs');
     const bx = gsap.quickTo(blobs, 'x', { duration: DUR.slower, ease: EASE.soft });
@@ -523,28 +510,11 @@
     const depthEls = $$('[data-depth]').map((el) => ({ d: parseFloat(el.dataset.depth), x: gsap.quickTo(el, 'x', { duration: DUR.slow, ease: EASE.soft }) }));
 
     window.addEventListener('pointermove', (e) => {
-      dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY);
       const nx = e.clientX / window.innerWidth - 0.5;
       const ny = e.clientY / window.innerHeight - 0.5;
       bx(nx * 60); by(ny * 60);
       depthEls.forEach((o) => o.x(nx * o.d));
-      cursor.classList.toggle('on-dark', !!e.target.closest('[data-theme="dark"]'));
     });
-
-    document.addEventListener('pointerover', (e) => {
-      const labelled = e.target.closest('[data-cursor]');
-      const interactive = e.target.closest('a, button');
-      if (interactive && !(labelled && interactive === labelled)) {
-        cursor.classList.add('is-hover'); cursor.classList.remove('is-label');
-      } else if (labelled) {
-        label.textContent = labelled.dataset.cursor;
-        cursor.classList.add('is-label'); cursor.classList.remove('is-hover');
-      } else {
-        cursor.classList.remove('is-hover', 'is-label');
-      }
-    });
-    document.documentElement.addEventListener('mouseleave', () => gsap.to([dot, ring], { autoAlpha: 0, duration: DUR.fast }));
-    document.documentElement.addEventListener('mouseenter', () => gsap.to([dot, ring], { autoAlpha: 1, duration: DUR.fast }));
 
     // Magnetic elements
     $$('[data-magnetic]').forEach((el) => {
