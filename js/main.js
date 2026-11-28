@@ -51,6 +51,12 @@
   // Build Mediapipe-style hand skeleton (21 landmarks)
   buildHand();
 
+  // Live-project QR codes: each [data-qr] link encodes its own href (absolute or relative).
+  buildQrCodes();
+  const host = location.hostname;
+  const hostEl = $('[data-live-host]');
+  if (hostEl && host && !/^(localhost|127\.|0\.0\.0\.0)/.test(host)) hostEl.textContent = host;
+
   // CGPA rings: final state by default (animated later if GSAP is available)
   const RING_C = 2 * Math.PI * 56;
   $$('[data-ring]').forEach((ring) => {
@@ -342,6 +348,36 @@
     });
     revealTween(taskCard, taskTl, 0.75);
 
+    // Taskloom worker log
+    const loomCard = $('.loom').closest('.project-card');
+    const loomTl = gsap.timeline({ paused: true })
+      .from('.loom__term', { y: 50, autoAlpha: 0, duration: DUR.slow, ease: EASE.out })
+      .from('.loom__cmd', { clipPath: 'inset(0 100% 0 0)', duration: DUR.slow, ease: EASE.soft }, 0.3)
+      .from('.loom__line', { x: -24, autoAlpha: 0, duration: DUR.base, stagger: 0.18, ease: EASE.out }, 0.9)
+      .from('.loom__stat', { y: 10, autoAlpha: 0, duration: DUR.base, stagger: 0.08, ease: EASE.out }, 1.6);
+    revealTween(loomCard, loomTl, 0.75);
+
+    // Snip: long link in, short link out, clicks counting up
+    const snipCard = $('.snip-mock').closest('.project-card');
+    const clicksEl = $('#snipClicks');
+    const clicks = { v: 0 };
+    const clicksTotal = parseInt(clicksEl.textContent, 10);
+    clicksEl.textContent = '0';
+    const snipTl = gsap.timeline({ paused: true })
+      .from('.snip-mock__window', { y: 50, autoAlpha: 0, duration: DUR.slow, ease: EASE.out })
+      .from('.snip-mock__long', { clipPath: 'inset(0 100% 0 0)', duration: DUR.slow, ease: EASE.soft }, 0.3)
+      .fromTo('.snip-mock__btn', { scale: 1 }, { scale: 0.9, duration: DUR.instant, yoyo: true, repeat: 1, ease: EASE.soft }, 1.1)
+      .from('.snip-mock__result', { y: -12, scale: 0.92, autoAlpha: 0, duration: DUR.base, ease: EASE.pop }, 1.3)
+      .from('.snip-mock__copy', { scale: 0, autoAlpha: 0, duration: DUR.base, ease: EASE.pop }, 1.7)
+      .from('.snip-mock__chart i', { scaleY: 0, duration: DUR.base, stagger: 0.07, ease: EASE.out }, 1.5)
+      .to(clicks, { v: clicksTotal, duration: DUR.slower, ease: EASE.soft, onUpdate: () => { clicksEl.textContent = Math.round(clicks.v); } }, 1.5);
+    revealTween(snipCard, snipTl, 0.75);
+
+    // QR code tile
+    $$('[data-qr]:not([hidden])').forEach((qr) => {
+      revealTween(qr, gsap.from(qr, { scale: 0.6, rotate: -8, autoAlpha: 0, duration: DUR.base, ease: EASE.pop, paused: true }), 0.95);
+    });
+
     // Website mock
     const webCard = $('.browser-mock').closest('.project-card');
     const webTl = gsap.timeline({ paused: true })
@@ -571,6 +607,23 @@
     };
     set(0);
     return set;
+  }
+
+  function buildQrCodes() {
+    const links = $$('[data-qr]');
+    if (!links.length) return;
+    if (typeof window.qrcode !== 'function') { links.forEach((a) => { a.hidden = true; }); return; }
+    links.forEach((a) => {
+      const qr = window.qrcode(0, 'M');
+      qr.addData(a.href);
+      qr.make();
+      const n = qr.getModuleCount();
+      const q = 2; // quiet zone, in modules
+      let d = '';
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c + q} ${r + q}h1v1h-1z`;
+      $('.qr__code', a).innerHTML = `<svg viewBox="0 0 ${n + q * 2} ${n + q * 2}" shape-rendering="crispEdges"><path d="${d}"/></svg>`;
+      a.title = a.href;
+    });
   }
 
   function buildHand() {

@@ -33,6 +33,7 @@
   --signal-rec: #E06C5A;
   --signal-detect: #8FD3A3;
   --signal-close: #E0A89B;
+  --signal-retry: #E7C987;
 
   /* RGB channels for alpha colors: rgb(var(--oat-rgb) / 0.6) */
   --oat-rgb: 245 239 230;

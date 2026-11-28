@@ -358,30 +358,101 @@
           <div class="projects__intro">
             <div class="section-head" data-reveal><span class="section-head__index">(04)</span><span class="eyebrow">Selected work</span></div>
             <h2 class="h2" data-split>Things I've <em>built</em></h2>
-            <p data-reveal>From computer vision to everyday productivity: a few projects I've designed and shipped end to end.</p>
+            <p data-reveal>From backend infrastructure and computer vision to the web: a few projects I've designed and shipped end to end.</p>
             <span class="eyebrow projects__hint" data-reveal>Keep scrolling <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
 
-          <article class="card project-card glass" data-cursor="Open" data-tilt="5">
+          <article class="card project-card glass" data-tilt="5">
+            <div class="project-card__visual loom" data-theme="dark">
+              <div class="loom__term">
+                <div class="loom__bar"><i class="browser-mock__dot"></i><i class="browser-mock__dot"></i><i class="browser-mock__dot"></i><span class="loom__title">worker · -c 8</span></div>
+                <div class="loom__body">
+                  <p class="loom__cmd"><span class="loom__prompt">$</span> taskloom worker app.tasks:app -q critical,default</p>
+                  <ul class="loom__log">
+                    <li class="loom__line is-ok"><b>✓</b><span>charge_payment</span><em>captured</em></li>
+                    <li class="loom__line is-ok"><b>✓</b><span>send_welcome_email</span><em>sent</em></li>
+                    <li class="loom__line is-retry"><b>↻</b><span>sync_inventory</span><em>retry 2/5 · 4s</em></li>
+                    <li class="loom__line is-ok"><b>✓</b><span>add(2, 3)</span><em>5</em></li>
+                    <li class="loom__line is-dead"><b>✗</b><span>flaky_report</span><em>dead letter</em></li>
+                  </ul>
+                </div>
+                <div class="loom__foot">
+                  <span class="loom__stat">queue <b>3</b></span><span class="loom__stat">inflight <b>2</b></span><span class="loom__stat">dead <b>1</b></span>
+                  <span class="loom__lease" aria-hidden="true"><i></i></span>
+                </div>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta"><span class="project-card__num">01</span><span class="eyebrow">Backend · Open source</span></div>
+              <h3 class="project-card__title">Taskloom</h3>
+              <p class="project-card__text">A small task queue for Python on top of Redis, a mini Celery. Lua-scripted leases with heartbeats mean a task survives a worker crash, with retries and exponential backoff, a dead-letter queue and delayed tasks.</p>
+              <div class="pill-list"><span class="pill">Python</span><span class="pill">Redis</span><span class="pill">Lua</span><span class="pill">Docker</span></div>
+              <div class="project-card__foot">
+                <div class="project-card__actions">
+                  <a href="https://github.com/ravindrasinghnagarkoti495-ctrl/taskloom" target="_blank" rel="noopener" class="btn btn--solid btn--sm" data-magnetic>View on GitHub <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+                </div>
+              </div>
+            </div>
+            <span class="glare" aria-hidden="true"></span>
+          </article>
+
+          <article class="card project-card glass" data-tilt="5">
             <div class="project-card__visual hand-cam" data-theme="dark">
               <div class="hand-cam__hud"><span><i class="hand-cam__rec"></i>CAM 01 · LIVE</span><span>21 landmarks</span></div>
               <svg class="hand-cam__svg" id="handSvg" viewBox="0 0 200 220" aria-hidden="true">
                 <rect class="hand-cam__box" x="14" y="20" width="160" height="192" rx="10"/>
               </svg>
-              <span class="hand-cam__label">open_palm <b>0.98</b></span>
+              <span class="hand-cam__label">pinch · vol <b>64%</b></span>
               <span class="hand-cam__scan"></span>
             </div>
             <div class="project-card__body">
-              <div class="project-card__meta"><span class="project-card__num">01</span><span class="eyebrow">AI · Computer Vision</span></div>
-              <h3 class="project-card__title">Hand Gesture Recognition</h3>
-              <p class="project-card__text">An AI-based system that recognises hand gestures in real time, tracking hand landmarks with Mediapipe on a live OpenCV video feed.</p>
-              <div class="pill-list"><span class="pill">Python</span><span class="pill">OpenCV</span><span class="pill">Mediapipe</span></div>
-              <a href="https://github.com/Ravindra0012" target="_blank" rel="noopener" class="btn btn--solid btn--sm project-card__link" data-magnetic>View on GitHub <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+              <div class="project-card__meta"><span class="project-card__num">02</span><span class="eyebrow">AI · Computer Vision</span></div>
+              <h3 class="project-card__title">Gesture Volume Control</h3>
+              <p class="project-card__text">Control your laptop's volume with your hand through the webcam: pinch to change it, hold a fist to mute. MediaPipe tracks 21 hand landmarks on a live OpenCV feed, on macOS, Windows and Linux.</p>
+              <div class="pill-list"><span class="pill">Python</span><span class="pill">OpenCV</span><span class="pill">MediaPipe</span></div>
+              <div class="project-card__foot">
+                <div class="project-card__actions">
+                  <a href="https://github.com/ravindrasinghnagarkoti495-ctrl/gesture-volume" target="_blank" rel="noopener" class="btn btn--solid btn--sm" data-magnetic>View on GitHub <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+                </div>
+              </div>
             </div>
             <span class="glare" aria-hidden="true"></span>
           </article>
 
-          <article class="card project-card glass" data-cursor="Open" data-tilt="5">
+          <article class="card project-card glass" data-tilt="5">
+            <div class="project-card__visual snip-mock">
+              <div class="snip-mock__window">
+                <div class="snip-mock__input"><span class="snip-mock__long">https://drive.google.com/file/d/1aX9kQ7w/view?usp=sharing</span><span class="snip-mock__btn">Shorten</span></div>
+                <div class="snip-mock__result">
+                  <span class="snip-mock__short"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>snip.rsnsnip.workers.dev/<b>my-cv</b></span>
+                  <span class="snip-mock__copy">Copied</span>
+                </div>
+                <div class="snip-mock__stats">
+                  <div class="snip-mock__count"><strong id="snipClicks">128</strong><span>clicks · last 7 days</span></div>
+                  <div class="snip-mock__chart" aria-hidden="true"><i style="--h: 0.35"></i><i style="--h: 0.55"></i><i style="--h: 0.4"></i><i style="--h: 0.75"></i><i style="--h: 0.6"></i><i style="--h: 0.95"></i><i style="--h: 0.7"></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta"><span class="project-card__num">03</span><span class="eyebrow">Full stack · Live</span></div>
+              <h3 class="project-card__title">Snip</h3>
+              <p class="project-card__text">A link shortener with click stats and a QR code generator. Custom names, expiring links, a 7-day click chart and rate limiting. FastAPI running as a Cloudflare Python Worker on D1.</p>
+              <div class="pill-list"><span class="pill">FastAPI</span><span class="pill">Cloudflare D1</span><span class="pill">JavaScript</span></div>
+              <div class="project-card__foot">
+                <div class="project-card__actions">
+                  <a href="https://snip.rsnsnip.workers.dev" target="_blank" rel="noopener" class="btn btn--solid btn--sm" data-magnetic>Visit live site <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+                  <a href="https://github.com/ravindrasinghnagarkoti495-ctrl/link-shortener" target="_blank" rel="noopener" class="btn btn--glass glass btn--sm" data-magnetic>GitHub <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+                </div>
+                <a class="qr" href="https://snip.rsnsnip.workers.dev/" target="_blank" rel="noopener" data-qr aria-label="QR code that opens Snip">
+                  <span class="qr__code" aria-hidden="true"></span>
+                  <span class="qr__label">Scan to<br>open</span>
+                </a>
+              </div>
+            </div>
+            <span class="glare" aria-hidden="true"></span>
+          </article>
+
+          <article class="card project-card glass" data-tilt="5">
             <div class="project-card__visual task-app">
               <div class="task-app__window">
                 <div class="task-app__head"><strong class="task-app__title">Today</strong><span class="task-app__count" id="taskProgressLabel">3 / 4</span></div>
@@ -396,19 +467,28 @@
               <span class="task-app__fab">+ New task</span>
             </div>
             <div class="project-card__body">
-              <div class="project-card__meta"><span class="project-card__num">02</span><span class="eyebrow">Web App</span></div>
-              <h3 class="project-card__title">Task Manager App</h3>
-              <p class="project-card__text">A focused task-management web app built with React for organising and tracking daily tasks efficiently.</p>
-              <div class="pill-list"><span class="pill">React</span><span class="pill">JavaScript</span><span class="pill">CSS</span></div>
-              <a href="https://github.com/Ravindra0012" target="_blank" rel="noopener" class="btn btn--solid btn--sm project-card__link" data-magnetic>View on GitHub <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+              <div class="project-card__meta"><span class="project-card__num">04</span><span class="eyebrow">Web App · Live</span></div>
+              <h3 class="project-card__title">Task Manager</h3>
+              <p class="project-card__text">A focused task manager in React: Today and Upcoming views, quick add like <code>Pay rent !high @friday</code>, reminders, drag to reorder and dark mode. Installable, no sign-up.</p>
+              <div class="pill-list"><span class="pill">React</span><span class="pill">Vite</span><span class="pill">PWA</span></div>
+              <div class="project-card__foot">
+                <div class="project-card__actions">
+                  <a href="https://snip.rsnsnip.workers.dev/task-man" target="_blank" rel="noopener" class="btn btn--solid btn--sm" data-magnetic>Visit live site <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+                  <a href="https://github.com/ravindrasinghnagarkoti495-ctrl/task-manager" target="_blank" rel="noopener" class="btn btn--glass glass btn--sm" data-magnetic>GitHub <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+                </div>
+                <a class="qr" href="https://snip.rsnsnip.workers.dev/task-man" target="_blank" rel="noopener" data-qr aria-label="QR code that opens the Task Manager live site">
+                  <span class="qr__code" aria-hidden="true"></span>
+                  <span class="qr__label">Scan to<br>open</span>
+                </a>
+              </div>
             </div>
             <span class="glare" aria-hidden="true"></span>
           </article>
 
-          <article class="card project-card glass" data-cursor="Open" data-tilt="5">
+          <article class="card project-card glass" data-tilt="5">
             <div class="project-card__visual browser-mock" data-theme="dark">
               <div class="browser-mock__window">
-                <div class="browser-mock__bar"><i class="browser-mock__dot"></i><i class="browser-mock__dot"></i><i class="browser-mock__dot"></i><span class="browser-mock__url">portfolio · netlify</span></div>
+                <div class="browser-mock__bar"><i class="browser-mock__dot"></i><i class="browser-mock__dot"></i><i class="browser-mock__dot"></i><span class="browser-mock__url" data-live-host>portfolio · cloudflare</span></div>
                 <div class="browser-mock__body">
                   <div class="browser-mock__hero">
                     <span class="browser-mock__avatar"></span>
@@ -419,11 +499,20 @@
               </div>
             </div>
             <div class="project-card__body">
-              <div class="project-card__meta"><span class="project-card__num">03</span><span class="eyebrow">Web · Personal</span></div>
+              <div class="project-card__meta"><span class="project-card__num">05</span><span class="eyebrow">Web · Live</span></div>
               <h3 class="project-card__title">Portfolio Website</h3>
-              <p class="project-card__text">A personal portfolio built with React and Tailwind CSS and deployed on Netlify, showcasing projects and experience.</p>
-              <div class="pill-list"><span class="pill">React</span><span class="pill">Tailwind CSS</span><span class="pill">Netlify</span></div>
-              <a href="https://github.com/Ravindra0012" target="_blank" rel="noopener" class="btn btn--solid btn--sm project-card__link" data-magnetic>View on GitHub <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+              <p class="project-card__text">The site you're on: hand-built with HTML, CSS and JavaScript, animated with GSAP and Lenis, and deployed on Cloudflare.</p>
+              <div class="pill-list"><span class="pill">JavaScript</span><span class="pill">GSAP</span><span class="pill">Cloudflare</span></div>
+              <div class="project-card__foot">
+                <div class="project-card__actions">
+                  <a href="https://snip.rsnsnip.workers.dev/my-cv" target="_blank" rel="noopener" class="btn btn--solid btn--sm" data-magnetic>Visit live site <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+                  <a href="https://github.com/ravindrasinghnagarkoti495-ctrl/portfolio" target="_blank" rel="noopener" class="btn btn--glass glass btn--sm" data-magnetic>GitHub <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+                </div>
+                <a class="qr" href="https://snip.rsnsnip.workers.dev/my-cv" target="_blank" rel="noopener" data-qr aria-label="QR code that opens the portfolio">
+                  <span class="qr__code" aria-hidden="true"></span>
+                  <span class="qr__label">Scan to<br>open</span>
+                </a>
+              </div>
             </div>
             <span class="glare" aria-hidden="true"></span>
           </article>
@@ -535,6 +624,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
